@@ -7,6 +7,7 @@ import './Home.css'
 import si from '../assets/IMU.jpg'
 import ea from '../assets/Eningeering.png'
 import fouriele from '../assets/adminSideFrequentListener.mov'
+import naehas from '../assets/naehas.png'
 import FooterBar from './FooterBar';
 
 const timelineData = [
@@ -58,6 +59,16 @@ const timelineData = [
     description: "Worked on front-end and back-end development for web and mobile applications for local businesses in the Milan, Lombardy region of Italy. \
     Contributed to IoT projects using mqqt.js and various brokers such as emqx. Worked in italy for the internship",
     image: trickyleaf
+  },
+  {
+    date: "May - July 2026",
+    title: "Software Engineering Internship at Naehas",
+    description: "Interned on the backend engineering team building enterprise software for banking and financial services clients. Designed and implemented a custom \
+    super-admin API role with tailored ACL permissions for the Configurable Objects APIs, eliminating a 3-tier manual approval process for accessing objects. \
+    Refactored legacy PUT APIs from a boolean-list structure to a JSON request body to align with REST best practices, cutting the codebase by 50+ lines while \
+    preserving full unit test coverage and updating documentation. Built backend architecture in Java and SQL for an advanced search and filter feature deployed \
+    to 250+ internal users and multiple banking clients, validated through unit testing.",
+    image: naehas
   },
   {
     date: " July 2024",
