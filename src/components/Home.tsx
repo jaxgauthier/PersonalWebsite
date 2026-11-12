@@ -12,22 +12,43 @@ import FooterBar from './FooterBar';
 
 const timelineData = [
   {
-    date: "August 2022 - May 2023",
-    title: "Technology Department Internship",
-    description: "Worked in the Technology Center at Lockport Township High School, providing IT support by troubleshooting and repairing Chromebooks, \
-    resolving technical issues, and assisting teachers with technology-related needs. Also gained experience in videography and business administration \
-    through support roles in school events and departmental tasks.",
-    image: tech,
-    modalContent: {
-      fullDescription: "Worked in the Technology Center at Lockport Township High School.",
-    }
+    date: "May - July 2026",
+    title: "Software Engineering Internship at Naehas",
+    description: "Interned on the backend engineering team building enterprise software for banking and financial services clients. Designed and implemented a custom \
+    super-admin API role with tailored ACL permissions for the Configurable Objects APIs, eliminating a 3-tier manual approval process for accessing objects. \
+    Refactored legacy PUT APIs from a boolean-list structure to a JSON request body to align with REST best practices, cutting the codebase by 50+ lines while \
+    preserving full unit test coverage and updating documentation. Built backend architecture in Java and SQL for an advanced search and filter feature deployed \
+    to 250+ internal users and multiple banking clients, validated through unit testing.",
+    image: naehas
   },
   {
-    date: "August, 2023",
-    title: "Started at University of Iowa",
-    description: "Began my journey in Computer Science and Engineering at the University of Iowa with a focus and machine learnning and Bio-Imaging. \
-    Currently a junior working as a research assistant and an engineering ambassador with experience as a supplemental instructor",
-    image: uiowa
+    date: "May - July 2025",
+    title: "Internship with TrickyLeaf",
+    description: "Worked on front-end and back-end development for web and mobile applications for local businesses in the Milan, Lombardy region of Italy. \
+    Contributed to IoT projects using mqqt.js and various brokers such as emqx. Worked in italy for the internship",
+    image: trickyleaf
+  },
+  {
+    date: "August 2024 - Present",
+    title: "Engineering Ambassador",
+    description: "Represented the University of Iowa at engineering fairs and events, engaging with prospective students and their families. \
+    Led tours of the engineering facility, answered questions about the engineering program, and participated in information sessions for prospective students.",
+    image: ea
+  },
+  {
+    date: "August - December 2024",
+    title: "Supplemental Instructor",
+    description: "Led supplemental instruction sessions for an introduction to engineering problem solving course \
+    created and executed lesson plans for the course, and provided feedback to students on their work. Met with \
+    professors to discuss course content and student progress.",
+    image: si
+  },
+  {
+    date: "July 2024",
+    title: "Fouriele",
+    description: "Developed a web application where users guess songs based on composite frequencies. The app starts with humming-like sounds and gradually reveals melodies, creating an engaging audio guessing experience.",
+    image: fouriele,
+    link: "https://fouriele.com"
   },
   {
     date: "January 2024 - Present",
@@ -39,43 +60,22 @@ const timelineData = [
     image: tcia,
   },
   {
-    date: "August - December 2024",
-    title: "Supplemental Instructor",
-    description: "Led supplemental instruction sessions for an introduction to engineering problem solving course \
-    created and executed lesson plans for the course, and provided feedback to students on their work. Met with \
-    professors to discuss course content and student progress.",
-    image: si
+    date: "August 2023",
+    title: "Started at University of Iowa",
+    description: "Began my journey in Computer Science and Engineering at the University of Iowa with a focus and machine learnning and Bio-Imaging. \
+    Currently a junior working as a research assistant and an engineering ambassador with experience as a supplemental instructor",
+    image: uiowa
   },
   {
-    date: "August 2024 - Present",
-    title: "Engineering Ambassador",
-    description: "Represented the University of Iowa at engineering fairs and events, engaging with prospective students and their families. \
-    Led tours of the engineering facility, answered questions about the engineering program, and participated in information sessions for prospective students.",
-    image: ea
-  },
-  {
-    date: "May - July 2025",
-    title: "Internship with TrickyLeaf",
-    description: "Worked on front-end and back-end development for web and mobile applications for local businesses in the Milan, Lombardy region of Italy. \
-    Contributed to IoT projects using mqqt.js and various brokers such as emqx. Worked in italy for the internship",
-    image: trickyleaf
-  },
-  {
-    date: "May - July 2026",
-    title: "Software Engineering Internship at Naehas",
-    description: "Interned on the backend engineering team building enterprise software for banking and financial services clients. Designed and implemented a custom \
-    super-admin API role with tailored ACL permissions for the Configurable Objects APIs, eliminating a 3-tier manual approval process for accessing objects. \
-    Refactored legacy PUT APIs from a boolean-list structure to a JSON request body to align with REST best practices, cutting the codebase by 50+ lines while \
-    preserving full unit test coverage and updating documentation. Built backend architecture in Java and SQL for an advanced search and filter feature deployed \
-    to 250+ internal users and multiple banking clients, validated through unit testing.",
-    image: naehas
-  },
-  {
-    date: " July 2024",
-    title: "Fouriele",
-    description: "Developed a web application where users guess songs based on composite frequencies. The app starts with humming-like sounds and gradually reveals melodies, creating an engaging audio guessing experience.",
-    image: fouriele,
-    link: "https://fouriele.com"
+    date: "August 2022 - May 2023",
+    title: "Technology Department Internship",
+    description: "Worked in the Technology Center at Lockport Township High School, providing IT support by troubleshooting and repairing Chromebooks, \
+    resolving technical issues, and assisting teachers with technology-related needs. Also gained experience in videography and business administration \
+    through support roles in school events and departmental tasks.",
+    image: tech,
+    modalContent: {
+      fullDescription: "Worked in the Technology Center at Lockport Township High School.",
+    }
   },
 ];
 
