@@ -35,12 +35,6 @@ const projects: Project[] = [
     githubLink: "https://github.com/jaxgauthier/FrequentListener",
   },
   {
-    title: "Mednote",
-    category: "Full-Stack Software",
-    description: "A full-stack web application where users upload doctors' notes and view a personal health timeline, including past visits, medications, allergies, and upcoming appointments. spaCy NLP pipelines automatically extract the key medical information from each note and update the database.",
-    technologies: ["Django", "React", "Python", "spaCy", "NLP"],
-  },
-  {
     title: "PET/CT Image Analysis Research",
     category: "Bioimaging & Deep Learning",
     description: "Undergraduate research with Dr. Reinhard Beichel on quantitative PET/CT image analysis algorithms for oropharyngeal cancer. Using data from The Cancer Imaging Archive (TCIA), I build and evaluate neural networks that predict patient outcomes, reaching a c-index of 0.95, and identify the image features driving those predictions. I also streamlined the data pipeline so new datasets can be integrated efficiently, and use 3D Slicer to visualize volumetric imaging data and DICOM-RT structure sets.",
@@ -55,12 +49,6 @@ const projects: Project[] = [
     technologies: ["PyTorch", "MONAI", "SimpleITK", "3D CNN", "Image Processing"],
     media: classification,
     mediaType: 'image',
-  },
-  {
-    title: "Animal Species Classifier",
-    category: "Neural Network Model",
-    description: "A multi-class image classification model that identifies 90 animal species, trained on a Kaggle dataset of 5,400 images. Uses a ResNet-18 architecture with transfer learning, optimized with Skorch and cross-entropy loss. Reached 78.4% test accuracy and was further validated on manually collected images to make sure the test cases were reliable.",
-    technologies: ["Python", "PyTorch", "Skorch", "ResNet-18", "Transfer Learning"],
   },
   {
     title: "Duo-Tetris",
