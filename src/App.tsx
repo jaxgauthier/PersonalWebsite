@@ -4,22 +4,20 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Home from './components/Home'
 import Projects from './components/Projects'
 import './App.css'
-import logo from './assets/IMG_5957 (1).jpg'
-import linkedin from './assets/linkedInLogo_cropped.webp'
-import github from './assets/GitHub.png'
+import logo from './assets/profile.jpg'
+import linkedin from './assets/linkedin.webp'
+import github from './assets/github.png'
 import moon from './assets/moon.png'
-import satellite from './assets/sattelite.png'
+import satellite from './assets/satellite.png'
 
 function App() {
-  const [, setImageError] = useState(false);
-  const [isRotating] = useState(true);
-  const [text] = useState("Hi, I'm Jaxson Gauthier");
+  const text = "Hi, I'm Jaxson Gauthier";
   const [showStickyNav, setShowStickyNav] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Get the original tabs position (you might need to adjust this value)
-      const tabsPosition = window.innerHeight - 100; // Assuming tabs are near the bottom of the header
+      // Show the sticky nav once the header tabs have scrolled out of view
+      const tabsPosition = window.innerHeight - 100;
       setShowStickyNav(window.scrollY > tabsPosition);
     };
 
@@ -50,10 +48,10 @@ function App() {
     <nav className="tabs">
       <Link to="/" className="tab">Home</Link>
       <Link to="/projects" className="tab">Projects</Link>
-      <a href="https://www.linkedin.com/in/jaxson-gauthier-61b555252/" className="tab">
+      <a href="https://www.linkedin.com/in/jaxson-gauthier-61b555252/" target="_blank" rel="noopener noreferrer" className="tab">
         <img src={linkedin} alt="LinkedIn" className="links-icon" />
       </a>
-      <a href="https://github.com/jaxgauthier" className="tab">
+      <a href="https://github.com/jaxgauthier" target="_blank" rel="noopener noreferrer" className="tab">
         <img src={github} alt="GitHub" className="links-icon" />
       </a>
     </nav>
@@ -110,11 +108,9 @@ function App() {
             <motion.img 
               src={logo} 
               alt="Logo" 
-              className={`logo ${isRotating ? 'logo-animate-fade-rotate' : ''}`}
+              className="logo logo-animate-fade-rotate"
               loading="lazy"
-              onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-                console.error('Image failed to load');
-                setImageError(true);
+              onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
             />

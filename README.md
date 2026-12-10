@@ -1,11 +1,39 @@
 # Personal Website
 
-This is my first personal project I have iterated over time with additions to keep adding onto and improving over time. It is used to show my journey over my years of experiencing while highlighting my favorite projects 
+Source for [jaxsongauthier.com](https://www.jaxsongauthier.com), my personal portfolio. It shows my experience as a timeline and goes deeper on my projects and research.
 
-## Contents
+## Pages
 
-Page has two seperate routes, one for a general timeline that shows the key events over time leading me to where I am and the projects along the way. More indepth explanations on the projects are on the project page that show videos and skills covered by those projects. There is also a content page at the bottom with details on how to reach out 
+- **Home (`/`)**: a timeline of key events, most recent first.
+- **Projects (`/projects`)**: project and research cards with media, technologies used, and links.
 
-### Functioning Code
+Both pages end with a contact footer linking to GitHub, LinkedIn, email, and my resume (`public/JaxsonGauthierResume.pdf`).
 
-The code is seperated into assets, components, and the styling for the pages. Assets hold all of the images and videos on the site. framer-motion is used for the animations on the page. The components hold all of the pages that are not the main header at the top of the page. That is help in the main directory under App.tsx. Thetimeline item has its own .tsx file to control its over all setup for easily implementation into the Home.tsx. 
+## Stack
+
+React 18 + TypeScript, built with Vite, styled with Tailwind CSS, animated with Framer Motion. Routing uses React Router; `vercel.json` rewrites every path to `index.html` so client-side routes work on refresh.
+
+## Project layout
+
+```
+src/
+  App.tsx                 Header, navigation, and routes
+  components/
+    Home.tsx              Timeline data and page
+    TimelineItem.tsx      A single timeline entry
+    Projects.tsx          Project data and cards
+    FooterBar.tsx         Contact footer
+  assets/                 Images and videos
+public/                   Resume PDF, OG image, robots.txt, sitemap.xml
+```
+
+To add a timeline entry or project, add an object to the array at the top of `Home.tsx` or `Projects.tsx`.
+
+## Development
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # type-check and build to dist/
+npm run lint
+```

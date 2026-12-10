@@ -1,5 +1,5 @@
 {
-  "name": "vite-react",
+  "name": "personal-website",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@types/node": "^24.0.10",
     "framer-motion": "^12.23.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -20,6 +19,7 @@
   "devDependencies": {
     "@eslint/js": "^9.9.0",
     "@tailwindcss/forms": "^0.5.10",
+    "@types/node": "^24.0.10",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",

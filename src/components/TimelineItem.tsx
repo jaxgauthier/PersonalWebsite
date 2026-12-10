@@ -2,16 +2,22 @@ import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useRef } from "react";
 
-interface TimelineItemProps {
+export interface TimelineEntry {
   date: string;
   title: string;
   description: string;
   image?: string;
   link?: string;
+  linkLabel?: string;
+}
+
+interface TimelineItemProps extends TimelineEntry {
   index: number;
 }
 
-const TimelineItem = ({ date, title, description, image, link, index }: TimelineItemProps) => {
+const isVideo = (src?: string) => !!src && /\.(mov|mp4)$/i.test(src);
+
+const TimelineItem = ({ date, title, description, image, link, linkLabel, index }: TimelineItemProps) => {
   const controls = useAnimation();
   const imageControls = useAnimation();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -35,8 +41,8 @@ const TimelineItem = ({ date, title, description, image, link, index }: Timeline
       });
       
       // Play video when it comes into view
-      if (videoRef.current && image && (image.endsWith('.mov') || image.endsWith('.mp4'))) {
-        videoRef.current.play().catch(error => {
+      if (isVideo(image)) {
+        videoRef.current?.play().catch(error => {
           console.log('Video autoplay failed:', error);
         });
       }
@@ -53,8 +59,8 @@ const TimelineItem = ({ date, title, description, image, link, index }: Timeline
       });
       
       // Pause video when it goes out of view
-      if (videoRef.current && image && (image.endsWith('.mov') || image.endsWith('.mp4'))) {
-        videoRef.current.pause();
+      if (isVideo(image)) {
+        videoRef.current?.pause();
       }
     }
   }, [inView, controls, imageControls, isEven, image]);
@@ -91,7 +97,7 @@ const TimelineItem = ({ date, title, description, image, link, index }: Timeline
               rel="noopener noreferrer"
               className="inline-flex items-center mt-3 text-sm font-medium text-blue-300 hover:text-blue-200 transition-colors"
             >
-              Visit Fouriele
+              {linkLabel ?? "Learn more"}
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -112,7 +118,7 @@ const TimelineItem = ({ date, title, description, image, link, index }: Timeline
         >
           <div className={`bg-slate-800/90 rounded-lg shadow-md p-2 transition-shadow duration-300 border border-slate-700/50
                        ${inView ? 'shadow-xl' : 'shadow-md'} overflow-hidden`}>
-            {image.endsWith('.mov') || image.endsWith('.mp4') ? (
+            {isVideo(image) ? (
               <video 
                 ref={videoRef}
                 src={image} 

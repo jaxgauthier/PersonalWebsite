@@ -1,76 +1,144 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useRef, useEffect } from "react";
-import fouriele from '../assets/userSideFrequent.mp4';
-import tcia from '../assets/tcia.jpg';
-import classifcation from '../assets/DLMI_ProjectPDF-1.png'
 import FooterBar from './FooterBar';
-import tetris from '../assets/Tetris.mov';
-import smartpong from '../assets/SmartPong3.png';
+import fouriele from '../assets/fouriele-user.mp4';
+import tcia from '../assets/tcia.jpg';
+import classification from '../assets/dlmi-classification.png';
+import tetris from '../assets/tetris.mov';
+import smartpong from '../assets/smartpong.png';
 import './Projects.css';
 
-const ProjectCard = ({ project, index }: { project: any; index: number }) => {
+interface Project {
+  title: string;
+  category: string;
+  description: string;
+  technologies: string[];
+  media?: string;
+  mediaType?: 'video' | 'image';
+  websiteLink?: string;
+  websiteLabel?: string;
+  githubLink?: string;
+}
+
+// Most recent / most significant first
+const projects: Project[] = [
+  {
+    title: "Fouriele (Frequent Listener)",
+    category: "Full-Stack Software",
+    description: "A full-stack web app where users guess songs from progressively reconstructed FFT audio signals. Each song is broken down with the Fast Fourier Transform and rebuilt from its 100–1000 most important frequencies, starting as a humming-like sound and gradually revealing the melody. A PostgreSQL schema tracks user stats, song analytics, and game progress across sessions. An admin interface uses the Spotify and YouTube APIs to streamline song ingestion and automate the FFT/inverse FFT transformations that generate each composite signal.",
+    technologies: ["Python", "React", "PostgreSQL", "FFT / Audio Processing", "Spotify API", "YouTube API"],
+    media: fouriele,
+    mediaType: 'video',
+    websiteLink: "https://fouriele.com",
+    websiteLabel: "Visit Fouriele",
+    githubLink: "https://github.com/jaxgauthier/FrequentListener",
+  },
+  {
+    title: "Mednote",
+    category: "Full-Stack Software",
+    description: "A full-stack web application where users upload doctors' notes and view a personal health timeline, including past visits, medications, allergies, and upcoming appointments. spaCy NLP pipelines automatically extract the key medical information from each note and update the database.",
+    technologies: ["Django", "React", "Python", "spaCy", "NLP"],
+  },
+  {
+    title: "PET/CT Image Analysis Research",
+    category: "Bioimaging & Deep Learning",
+    description: "Undergraduate research with Dr. Reinhard Beichel on quantitative PET/CT image analysis algorithms for oropharyngeal cancer. Using data from The Cancer Imaging Archive (TCIA), I build and evaluate neural networks that predict patient outcomes, reaching a c-index of 0.95, and identify the image features driving those predictions. I also streamlined the data pipeline so new datasets can be integrated efficiently, and use 3D Slicer to visualize volumetric imaging data and DICOM-RT structure sets.",
+    technologies: ["Python", "PyTorch", "Neural Networks", "3D Slicer", "Medical Imaging"],
+    media: tcia,
+    mediaType: 'image',
+  },
+  {
+    title: "3D Medical Image Classification CNN",
+    category: "Deep Learning in Medical Imaging",
+    description: "An end-to-end 3D medical image classification pipeline built with PyTorch, SimpleITK, and MONAI. Preprocessing standardizes NIfTI volumes with orientation correction, resampling, z-score normalization, and uniform sizing, backed by a custom cache for fast loading. A lightweight 3-layer 3D CNN (~135k parameters) was trained with class balancing, data augmentation, weighted sampling, and early stopping, then evaluated with precision, recall, F1, confusion matrices, and ROC curves. Test accuracy ranged from 62% to 75% depending on image size and training configuration.",
+    technologies: ["PyTorch", "MONAI", "SimpleITK", "3D CNN", "Image Processing"],
+    media: classification,
+    mediaType: 'image',
+  },
+  {
+    title: "Animal Species Classifier",
+    category: "Neural Network Model",
+    description: "A multi-class image classification model that identifies 90 animal species, trained on a Kaggle dataset of 5,400 images. Uses a ResNet-18 architecture with transfer learning, optimized with Skorch and cross-entropy loss. Reached 78.4% test accuracy and was further validated on manually collected images to make sure the test cases were reliable.",
+    technologies: ["Python", "PyTorch", "Skorch", "ResNet-18", "Transfer Learning"],
+  },
+  {
+    title: "Duo-Tetris",
+    category: "Embedded Systems | Firmware",
+    description: "A two-board Tetris game running on dual ATmega328P microcontrollers that communicate over hardware UART. The core game logic, written in embedded C, covers collision detection, rotation matrices, and gravity, driven by a non-blocking loop that polls inputs every 20 ms and applies gravity every 25 cycles to eliminate input lag. A custom character-rendering system uses the LCD's CGRAM to double the display's effective vertical resolution from 2 rows to 4, fitting a fully rendered game onto a 16x2 HD44780 LCD.",
+    technologies: ["C", "AVR / ATmega328P", "UART", "HD44780 LCD", "Embedded Systems"],
+    media: tetris,
+    mediaType: 'video',
+  },
+  {
+    title: "SmartPong",
+    category: "Internet of Things",
+    description: "An automated stat-tracking system for cup pong. A real-time computer vision pipeline in Python and OpenCV detects made shots by comparing camera frames against expected cup states, using on-demand single-frame capture instead of continuous streaming to keep compute load low. Two Raspberry Pi edge devices talk to a central Node.js/Express server over Wi-Fi, and I debugged that link to keep data exchange reliable and low-latency during live games. Backed by 20+ test methods.",
+    technologies: ["Python", "OpenCV", "Raspberry Pi", "Node.js", "Express", "IoT"],
+    media: smartpong,
+    mediaType: 'image',
+    githubLink: "https://github.com/jaxgauthier/SmartPong",
+  },
+];
+
+const ProjectMedia = ({ project, inView }: { project: Project; inView: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: false,
-  });
 
   useEffect(() => {
     if (project.mediaType !== 'video') return;
-
     if (inView) {
-      videoRef.current?.play().catch(error => {
-        console.log('Video autoplay failed:', error);
+      videoRef.current?.play().catch(() => {
+        // Autoplay can be blocked by the browser; the user can still press play.
       });
     } else {
       videoRef.current?.pause();
     }
   }, [inView, project.mediaType]);
 
+  if (!project.media) {
+    return (
+      <div className="w-full aspect-video rounded-lg bg-gradient-to-br from-blue-900/60 to-slate-900 flex items-center justify-center">
+        <span className="text-2xl font-bold text-blue-200/80 text-center px-4">{project.title}</span>
+      </div>
+    );
+  }
+
+  return project.mediaType === 'video' ? (
+    <video ref={videoRef} src={project.media} className="w-full h-auto rounded-lg" controls muted loop playsInline />
+  ) : (
+    <img src={project.media} alt={project.title} className="w-full h-auto rounded-lg" />
+  );
+};
+
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+  const [ref, inView] = useInView({ threshold: 0.1 });
+
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
+      transition={{ duration: 0.6, delay: index * 0.15 }}
       className="bg-slate-800/90 rounded-xl shadow-lg overflow-hidden border border-slate-700/50"
     >
       <div className="p-4">
-        {/* Media Section */}
         <div className="mb-4">
           <div className="bg-slate-900/50 rounded-lg p-3 border border-slate-700/30">
-            {project.mediaType === 'video' ? (
-              <video 
-                ref={videoRef}
-                src={project.media} 
-                className="w-full h-auto rounded-lg"
-                controls
-                muted
-                loop
-              />
-            ) : (
-              <img 
-                src={project.media} 
-                alt={project.title} 
-                className="w-full h-auto rounded-lg"
-              />
-            )}
+            <ProjectMedia project={project} inView={inView} />
           </div>
         </div>
 
-        {/* Content Section */}
         <div>
-          <h2 className="text-lg font-bold text-gray-200 mb-2">{project.title}</h2>
-          <p className="text-gray-300 text-xs mb-3 leading-relaxed">{project.longDescription}</p>
-          
-          {/* Technologies */}
+          <h2 className="text-lg font-bold text-gray-200 mb-0.5">{project.title}</h2>
+          <div className="text-xs font-semibold uppercase tracking-wide text-blue-300 mb-2">{project.category}</div>
+          <p className="text-gray-300 text-xs mb-3 leading-relaxed">{project.description}</p>
+
           <div className="mb-3">
             <h3 className="text-sm font-semibold text-gray-200 mb-2">Technologies Used</h3>
             <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech: string, techIndex: number) => (
-                <span 
-                  key={techIndex}
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
                   className="bg-blue-900/50 text-blue-200 px-2 py-1 rounded-full text-xs font-medium border border-blue-700/30"
                 >
                   {tech}
@@ -79,7 +147,6 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
             </div>
           </div>
 
-          {/* Links */}
           <div className="flex flex-wrap gap-3">
             {project.websiteLink && (
               <a
@@ -91,11 +158,11 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-                Visit Fouriele
+                {project.websiteLabel ?? "Visit Site"}
               </a>
             )}
             {project.githubLink && (
-              <a 
+              <a
                 href={project.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -114,59 +181,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
   );
 };
 
-function Projects_Research() {
-  const projects = [
-    {
-      id: 1,
-      title: "Fouriele",
-      description: "A web application that challenges users to guess songs based on composite frequencies. The app starts with humming-like sounds and gradually reveals melodies, creating an engaging audio guessing experience.",
-      longDescription: "Using the Fast Fourier Transform, songs get created into increasingly sized composite frequencies as the user tries to guess the song. Stores user stats including average score, accuracy, and times played in a SQLite database. Also stores song information such as every song used as well as average score per song. Has an admin side that controls the current song as well as the next songs in a weekly queue. Uses apis from both Youtube and Spotify to get song information and audio.",
-      technologies: ["SQLlite", "API Integration", "React", "Audio Processing"],
-      media: fouriele,
-      mediaType: 'video',
-      websiteLink: "https://fouriele.com",
-      githubLink: "https://github.com/jaxgauthier/FrequentListener"
-    },
-    {
-      id: 2,
-      title: "Two Player Tetris",
-      description: "A fully functional two player Tetris using two Atmega328p microcontrollers that are communucating via UART​",
-      longDescription: "The project successfully implemented a distributed, hardware-based Tetris environment. The AVR receiver accurately interpreted serial UART payloads to queue pieces and rendered a fully playable game on our16x2 HD44780 LCD. Real time inputs control piece movement with zero noticeable latency, and the custom CGRAM character generation successfully displays a 4x16 grid.​",
-      technologies: ["AVR", "UART", "LCD", "Tetris", "Embedded Systems", "C"],
-      media: tetris,
-      mediaType: 'video',
-      githubLink: null
-    },
-    {
-      id: 3,
-      title: "SmartPong",
-      description: "An Automated Stat Tracking System for Pong Games using a Raspberry Pi and a camera​",
-      longDescription: "This Internet of Things project uses a Raspberry Pi with a camera to create an automated stat tracking system for cup pong. It is then relayed to a web app that allows users to sign in, play the game, receive live feedback detailing which cup to aim for, and odds for the team to win. I was tasked with creating the automated tracking system. This occurs using ArUco markers and OpenCV to detect which cups where still in play.​",
-      technologies: ["Raspberry Pi", "Camera", "Pong", "Embedded Systems", "Python"],
-      media: smartpong,
-      mediaType: 'image',
-      githubLink: "https://github.com/jaxgauthier/SmartPong"
-    },
-    {
-      id: 4,
-      title: "PET/CT Image Analysis Research",
-      description: "Research focused on quantitative PET/CT image analysis for head and neck cancer survival prediction.",
-      longDescription: "Conducting research focused on the development and performance evaluation of algorithms for quantitative PET/CT image analysis. Leveraging data from The Cancer Imaging Archive (TCIA) and implementing custom neural network architectures to determine feature importance for predicting overall survival in patients with head and neck cancer. Utilizing 3D Slicer to visualize and interpret volumetric imaging data, including DICOM-RT structure sets, in relation to clinical segmentations and radiomic features.",
-      technologies: ["Python", "Machine Learning", "Neural Networks", "3D Slicer", "Medical Imaging"],
-      media: tcia,
-      mediaType: 'image',
-      githubLink: null
-    },
-    {
-      id: 5,
-      title: "Custom Classification CNN Project",
-      longDescription: "A full end-to-end 3D medical imaging classification pipeline was developed using PyTorch, SimpleITK, and MONAI. The project includes standardized preprocessing of NIfTI volumes—orientation correction, resampling, z-score normalization, and uniform volume sizing—supported by a custom caching system for fast loading. A lightweight 3-layer 3D CNN (~135k parameters) was built and trained using class balancing, data augmentation, early stopping, and a weighted sampling strategy. Evaluation incorporated accuracy, precision, recall, F1-scores, confusion matrices, and ROC curves. Final test performance ranged between 62% and 75%, depending on image size and training configuration. The project demonstrates a complete workflow for medical image classification, from data preparation through model development and evaluation.",
-      technologies: ["Image Processing", "CNN Model"],
-      media: classifcation,
-      mediaType: 'image',
-    }
-  ];
-
+function Projects() {
   return (
     <div className="projects-tab">
       <div className="max-w-[90rem] mx-auto px-6 py-12">
@@ -178,34 +193,19 @@ function Projects_Research() {
         >
           <h1 className="text-4xl font-bold text-gray-200 mb-4">Projects & Research</h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Explore my latest projects and research work in software development, machine learning, and engineering.
+            A selection of my software, machine learning, embedded, and research work.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
-
-        {/* Coming Soon Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-16"
-        >
-          <div className="bg-slate-800/60 rounded-xl p-8 border border-slate-700/50">
-            <h3 className="text-2xl font-bold text-gray-200 mb-4">More Projects Coming Soon</h3>
-            <p className="text-gray-300">
-              I'm constantly working on new projects and research. Check back soon for updates!
-            </p>
-          </div>
-        </motion.div>
       </div>
       <FooterBar />
     </div>
   );
 }
 
-export default Projects_Research
+export default Projects;

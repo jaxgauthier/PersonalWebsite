@@ -1,5 +1,5 @@
-import linkedin from '../assets/linkedInLogo_cropped.webp';
-import github from '../assets/GitHub.png';
+import linkedin from '../assets/linkedin.webp';
+import github from '../assets/github.png';
 
 const FooterBar = () => {
   return (
